@@ -1,0 +1,63 @@
+# The job of synapse that judges a pull request on GitHub (PDR-0006).
+# Copy it to .github/workflows/synapse-judge.yml of the target
+# branch; it is a security path. docs/ci.md says what it may and may
+# not do, and what to require on the forge. It ran on GitHub with one
+# difference: the line that installs synapse had not run, the job of
+# the trial built synapse from a commit (docs/forge.md). Pin the
+# actions and the version of Go to fixed ids before you rely on it.
+#
+# In a public repository GitHub starts no job by pull_request_target
+# unless a policy of Actions allows it for this file; without the
+# policy the job never starts and judges nothing (docs/ci.md).
+#
+# It starts by pull_request_target alone, so the job file and the
+# synapse it installs are the target's. It fetches the branch and
+# never checks it out or runs it: the project's own build of the
+# branch is another job file, started by pull_request, which gets no
+# secret.
+name: synapse-judge
+
+on:
+  pull_request_target:
+    # edited: the pull request was moved to another target.
+    types: [opened, synchronize, reopened, edited]
+
+env:
+  # The version of synapse that judges. Never a moving name.
+  SYNAPSE_VERSION: v1.4.0
+
+# The token of the job reads the repository and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  synapse-judge:
+    runs-on: ubuntu-latest
+    steps:
+      # The target with its whole history: check refuses a shallow
+      # clone. The token stays for the fetch below; no code of the
+      # branch runs in this job.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          # The target need not hold a module of Go to cache for.
+          cache: false
+      - run: go install "javafreedom.org/synapsdlc/cmd/synapse@${SYNAPSE_VERSION}"
+      # The objects of the branch, and nothing of it in the working tree.
+      # The names reach the shell as variables, never as its text.
+      - env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin \
+            "+refs/heads/${BASE}:refs/remotes/origin/${BASE}" \
+            "+refs/pull/${NUMBER}/head:refs/remotes/pull/head"
+          # The commit that started the job, not one pushed since.
+          test "$(git rev-parse refs/remotes/pull/head)" = "${HEAD_SHA}"
+          PATH="$(go env GOPATH)/bin:${PATH}"
+          synapse check --target "refs/remotes/origin/${BASE}" "${HEAD_SHA}"

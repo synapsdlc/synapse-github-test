@@ -1,0 +1,15 @@
+# What `make check` holds the code to beside gofmt and go vet: the
+# standard linters of golangci-lint, with gosec and errorlint. An
+# exception stands at its line, with the linter and the reason.
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - errorlint
+    - gosec
+
+issues:
+  # Every finding is shown, none is cut off.
+  max-issues-per-linter: 0
+  max-same-issues: 0

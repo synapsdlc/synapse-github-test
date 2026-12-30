@@ -1,0 +1,27 @@
+# The rules of this repository: who holds which role, and which paths
+# need which roles. Every path needs the roles of default. The form is
+# in docs/rules.md, section 4.
+
+synapse = 1
+
+check = ["srt", "--settings", ".synapse/sandbox.json", "--", "make", "check"]
+
+default = ["maintainer"]
+
+[roles]
+maintainer = ["160079+triplem@users.noreply.github.com"]
+# Who approves a release: a change of the file VERSION (docs/releasing.md).
+release = ["160079+triplem@users.noreply.github.com"]
+
+# Security paths outside the two files that P4 guards anyway: the
+# jobs of the forge, the sandbox of the check, the rules for agents.
+# The rule keeps the role on them whatever a later rule adds.
+[[rule]]
+paths = [".forgejo/**", ".synapse/sandbox.json", "AGENTS.md"]
+roles = ["maintainer"]
+
+# A release is a change of this file. It needs the release role and
+# the maintainer.
+[[rule]]
+paths = ["VERSION"]
+roles = ["release", "maintainer"]

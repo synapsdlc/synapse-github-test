@@ -1,0 +1,65 @@
+# The job of synapse that judges a pull request on Forgejo (PDR-0006).
+# Copy it to .forgejo/workflows/synapse-judge.yml of the target
+# branch; it is a security path. docs/ci.md says what it may and may
+# not do, and what to require on the forge.
+#
+# Its form has run on a Forgejo: it is the job of synapse's own
+# repository (docs/forge.md). Two lines have not run: this job
+# installs a published version of synapse, where that one builds
+# synapse from a commit of its own line, and the image is named by
+# its digest since.
+#
+# It starts by pull_request_target alone, so the job file is the
+# target's. It fetches the branch and never checks it out or runs it:
+# the project's own build of the branch is another job file, started
+# by pull_request, which gets no secret.
+name: synapse-judge
+
+on:
+  pull_request_target:
+    # edited: the pull request was moved to another target.
+    types: [opened, synchronize, reopened, edited]
+
+env:
+  # The version of synapse that judges. Never a moving name.
+  SYNAPSE_VERSION: v1.4.0
+
+jobs:
+  synapse-judge:
+    # A label that a runner of your forge carries: a job whose label
+    # no runner carries waits without an end.
+    runs-on: docker
+    # The image by its digest: a tag is a moving name. A new version
+    # of Go reaches the job as a change of this line (docs/ci.md).
+    container:
+      image: docker.io/library/golang:1.25.14@sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80
+    steps:
+      # The names reach the shell as variables, never as its text.
+      - env:
+          REPOSITORY: ${{ github.server_url }}/${{ github.repository }}.git
+          BASE: ${{ github.event.pull_request.base.ref }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # The root comes from a variable of the forge, never from a
+          # file of the repository (T3).
+          ROOT: ${{ vars.SYNAPSE_ROOT }}
+          # A forge that shows nothing without a sign-in refuses the
+          # fetch, so it needs the token. No code of the branch runs
+          # here that could use it.
+          TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test -n "${ROOT}"
+          work=$(mktemp -d)
+          GOBIN="${work}/bin" go install "javafreedom.org/synapsdlc/cmd/synapse@${SYNAPSE_VERSION}"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader
+          export GIT_CONFIG_VALUE_0="Authorization: token ${TOKEN}"
+          # The whole history and no working tree: check refuses a
+          # shallow clone.
+          git clone --quiet --no-checkout "${REPOSITORY}" "${work}/line"
+          cd "${work}/line"
+          git fetch --quiet --no-tags origin "+refs/pull/${NUMBER}/head:refs/remotes/pull/head"
+          # The commit that started the job, not one pushed since.
+          test "$(git rev-parse refs/remotes/pull/head)" = "${HEAD_SHA}"
+          PATH="${work}/bin:${PATH}"
+          synapse check --root "${ROOT}" --target "refs/remotes/origin/${BASE}" "${HEAD_SHA}"

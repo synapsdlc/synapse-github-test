@@ -1,0 +1,15 @@
+# What must not reach the public: one extended regular expression a
+# line, read by the test of the tree (cmd/synapse/public_test.go) and
+# by scripts/read-history.sh. A line that starts with # is a comment.
+# They name forms, not the names of the maintainer's machines: a
+# list of those names would publish them.
+#
+# A host of a network that is not the public one.
+[A-Za-z0-9-]+\.(internal|local|lan|corp|intranet|home\.arpa)([^A-Za-z0-9.-]|$)
+# An address of such a network.
+(^|[^0-9.])(10\.[0-9]+\.[0-9]+\.[0-9]+|192\.168\.[0-9]+\.[0-9]+|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.[0-9]+)
+# The home directory of a person.
+(/home|/Users)/[A-Za-z0-9._-]+/
+# A token of a forge, a key.
+(ghp|gho|ghu|ghs|ghr|github_pat|glpat)[-_][A-Za-z0-9_]{20,}
+-----BEGIN [A-Z ]*PRIVATE KEY-----

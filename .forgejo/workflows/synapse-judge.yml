@@ -1,0 +1,48 @@
+# The job that judges a pull request of this repository (docs/ci.md,
+# docs/forge.md). It is a security path. It starts by
+# pull_request_target alone, so this file is the target's. It fetches
+# the branch and never checks it out or runs it.
+name: synapse-judge
+
+on:
+  pull_request_target:
+    # edited: the pull request was moved to another target.
+    types: [opened, synchronize, reopened, edited]
+
+env:
+  # The commit of synapse that judges, by its full id; the line of
+  # main holds it. A newer judge is an approved change of this line.
+  SYNAPSE_COMMIT: c882d17bb76f5eea1a33508f06cd59b022b31daf
+
+jobs:
+  synapse-judge:
+    runs-on: podman
+    container:
+      image: docker.io/library/golang:1.25.14@sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80
+    steps:
+      - env:
+          REPOSITORY: ${{ github.server_url }}/${{ github.repository }}.git
+          BASE: ${{ github.event.pull_request.base.ref }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # The root comes from a variable of the forge (T3).
+          ROOT: ${{ vars.SYNAPSE_ROOT }}
+          # The forge shows nothing without a sign-in, so the fetch
+          # needs the token. No code of the branch runs here that
+          # could use it.
+          TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test -n "${ROOT}"
+          work=$(mktemp -d)
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader
+          export GIT_CONFIG_VALUE_0="Authorization: token ${TOKEN}"
+          git clone --quiet --no-checkout "${REPOSITORY}" "${work}/line"
+          cd "${work}/line"
+          git fetch --quiet --no-tags origin "+refs/pull/${NUMBER}/head:refs/remotes/pull/head"
+          # The commit that started the job, not one pushed since.
+          test "$(git rev-parse refs/remotes/pull/head)" = "${HEAD_SHA}"
+          mkdir "${work}/synapse"
+          git archive "${SYNAPSE_COMMIT}" | tar -x -C "${work}/synapse"
+          (cd "${work}/synapse" && GOFLAGS=-mod=readonly GOPROXY=off go build -o "${work}/bin/synapse" ./cmd/synapse)
+          "${work}/bin/synapse" check --root "${ROOT}" --target "refs/remotes/origin/${BASE}" "${HEAD_SHA}"

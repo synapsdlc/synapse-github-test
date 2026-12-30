@@ -1,0 +1,40 @@
+# The job that judges the whole line of main after every push to it
+# (docs/ci.md). It is a security path. It gates nothing: the forge
+# prevents, Git proves, and this job shows the proof on the forge.
+# Anyone gets the same answer from a clone.
+name: synapse-verify
+
+on:
+  push:
+    branches: [main]
+
+env:
+  # The commit of synapse that judges, by its full id; the line of
+  # main holds it.
+  SYNAPSE_COMMIT: c882d17bb76f5eea1a33508f06cd59b022b31daf
+
+jobs:
+  synapse-verify:
+    runs-on: podman
+    container:
+      image: docker.io/library/golang:1.25.14@sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80
+    steps:
+      - env:
+          REPOSITORY: ${{ github.server_url }}/${{ github.repository }}.git
+          # The root comes from a variable of the forge and from no
+          # file of the repository: a line founded anew would bring
+          # its own file (T3).
+          ROOT: ${{ vars.SYNAPSE_ROOT }}
+          TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test -n "${ROOT}"
+          work=$(mktemp -d)
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader
+          export GIT_CONFIG_VALUE_0="Authorization: token ${TOKEN}"
+          git clone --quiet --no-checkout "${REPOSITORY}" "${work}/line"
+          cd "${work}/line"
+          mkdir "${work}/synapse"
+          git archive "${SYNAPSE_COMMIT}" | tar -x -C "${work}/synapse"
+          (cd "${work}/synapse" && GOFLAGS=-mod=readonly GOPROXY=off go build -o "${work}/bin/synapse" ./cmd/synapse)
+          "${work}/bin/synapse" verify --root "${ROOT}" refs/remotes/origin/main

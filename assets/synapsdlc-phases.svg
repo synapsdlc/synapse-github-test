@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400" role="img" aria-label="The seven phases of synapSDLC and their gates">
+<title>The seven phases of synapSDLC and their gates</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#44506a"/></marker></defs>
+<rect width="1120" height="400" fill="#ffffff"/>
+<text x="560.0" y="34" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1b2333" text-anchor="middle">The seven phases and their gates</text>
+<rect x="24" y="64" width="136" height="76" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+<text x="92.0" y="96" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b2333" text-anchor="middle">1 Planning</text>
+<text x="92.0" y="120" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">Product owner</text>
+<line x1="162" y1="102" x2="176" y2="102" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="92.0" y1="142" x2="92.0" y2="176" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="32" y="178" width="120" height="62" rx="8" fill="#fff4e0" stroke="#e8590c" stroke-width="1.5"/>
+<text x="92.0" y="203" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1b2333" text-anchor="middle">H1</text>
+<text x="92.0" y="225" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">approve the intent</text>
+<rect x="178" y="64" width="136" height="76" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+<text x="246.0" y="96" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b2333" text-anchor="middle">2 Design</text>
+<text x="246.0" y="120" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">Architect, UX, security</text>
+<line x1="316" y1="102" x2="330" y2="102" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="246.0" y1="142" x2="246.0" y2="176" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="186" y="178" width="120" height="62" rx="8" fill="#fff4e0" stroke="#e8590c" stroke-width="1.5"/>
+<text x="246.0" y="203" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1b2333" text-anchor="middle">H2</text>
+<text x="246.0" y="225" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">approve the spec</text>
+<rect x="332" y="64" width="136" height="76" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+<text x="400.0" y="96" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b2333" text-anchor="middle">3 Plan</text>
+<text x="400.0" y="120" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">Architect</text>
+<line x1="470" y1="102" x2="484" y2="102" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="400.0" y1="142" x2="400.0" y2="176" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="340" y="178" width="120" height="62" rx="8" fill="#fff4e0" stroke="#e8590c" stroke-width="1.5"/>
+<text x="400.0" y="203" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1b2333" text-anchor="middle">H3</text>
+<text x="400.0" y="225" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">approve the plan</text>
+<rect x="486" y="64" width="136" height="76" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+<text x="554.0" y="96" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b2333" text-anchor="middle">4 Implementation</text>
+<text x="554.0" y="120" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">Developer</text>
+<line x1="624" y1="102" x2="638" y2="102" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="554.0" y1="142" x2="554.0" y2="176" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="494" y="178" width="120" height="62" rx="8" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+<text x="554.0" y="203" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1b2333" text-anchor="middle">H4 (no gate)</text>
+<text x="554.0" y="225" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">start the agent</text>
+<rect x="640" y="64" width="136" height="76" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+<text x="708.0" y="96" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b2333" text-anchor="middle">5 Review</text>
+<text x="708.0" y="120" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">Tester, reviewer</text>
+<line x1="778" y1="102" x2="792" y2="102" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="708.0" y1="142" x2="708.0" y2="176" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="648" y="178" width="120" height="62" rx="8" fill="#fff4e0" stroke="#e8590c" stroke-width="1.5"/>
+<text x="708.0" y="203" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1b2333" text-anchor="middle">H5</text>
+<text x="708.0" y="225" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">accept the tests</text>
+<rect x="794" y="64" width="136" height="76" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+<text x="862.0" y="96" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b2333" text-anchor="middle">6 Integration</text>
+<text x="862.0" y="120" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">Maintainer</text>
+<line x1="932" y1="102" x2="946" y2="102" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="862.0" y1="142" x2="862.0" y2="176" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="802" y="178" width="120" height="62" rx="8" fill="#fff4e0" stroke="#e8590c" stroke-width="1.5"/>
+<text x="862.0" y="203" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1b2333" text-anchor="middle">H6</text>
+<text x="862.0" y="225" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">approve the merge</text>
+<rect x="948" y="64" width="136" height="76" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+<text x="1016.0" y="96" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b2333" text-anchor="middle">7 Release</text>
+<text x="1016.0" y="120" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">Maintainer</text>
+<line x1="1016.0" y1="142" x2="1016.0" y2="176" stroke="#44506a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="956" y="178" width="120" height="62" rx="8" fill="#fff4e0" stroke="#e8590c" stroke-width="1.5"/>
+<text x="1016.0" y="203" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1b2333" text-anchor="middle">H7</text>
+<text x="1016.0" y="225" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#44506a" text-anchor="middle">approve the release</text>
+<text x="24" y="274" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#44506a" text-anchor="start">In every phase: the person and the agent in dialogue. At a gate: the person decides, signed and bound to the exact content.</text>
+<rect x="24" y="292" width="1072" height="40" rx="8" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+<text x="560.0" y="317" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1b2333" text-anchor="middle">Across all phases: auditor (audit verdict) and administration (configuration)</text>
+<text x="24" y="362" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#44506a" text-anchor="start">AI does the work, people decide. Deployment and operation lie outside. The phases are the reference workflow;</text>
+<text x="24" y="380" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#44506a" text-anchor="start">the core guarantees one thing: a change reaches the target only with the signatures of the people its paths need.</text>
+</svg>

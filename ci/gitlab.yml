@@ -1,0 +1,37 @@
+# The job of synapse that judges a merge request on GitLab (PDR-0006).
+# docs/ci.md says what it may and may not do. It has not run on a
+# forge yet.
+#
+# On GitLab the pipeline of a merge request reads .gitlab-ci.yml from
+# the branch, so a branch could change the job that judges it. Keep
+# this file where a branch cannot change it: in another project, named
+# as the CI/CD configuration file of this one, or in a pipeline
+# execution policy. In .gitlab-ci.yml of the repository itself it is a
+# help for authors and no gate.
+#
+# The job fetches the branch and never checks it out or runs it; the
+# project's own build of the branch is another job.
+
+variables:
+  # The version of synapse that judges. Never a moving name.
+  SYNAPSE_VERSION: v1.4.0
+
+synapse-judge:
+  # The image by its digest: a tag is a moving name (docs/ci.md).
+  image: docker.io/library/golang:1.25.14@sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    # The whole history, and no file of the branch in the working tree.
+    GIT_DEPTH: "0"
+    GIT_CHECKOUT: "false"
+  script:
+    - go install "javafreedom.org/synapsdlc/cmd/synapse@${SYNAPSE_VERSION}"
+    # The target as the project of the merge request holds it: for a
+    # merge request from a fork, origin is the fork. A private project
+    # needs a token in this address.
+    - git fetch --no-tags "${CI_MERGE_REQUEST_PROJECT_URL}.git" "+refs/heads/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}:refs/remotes/target/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}"
+    # The head of the source branch: in a pipeline of the merged
+    # result, CI_COMMIT_SHA is the merge that GitLab made.
+    - 'PATH="$(go env GOPATH)/bin:${PATH}"'
+    - 'synapse check --target "refs/remotes/target/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}" "${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-$CI_COMMIT_SHA}"'

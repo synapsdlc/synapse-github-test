@@ -1,0 +1,43 @@
+#!/bin/sh
+# A hook for Git that refuses a merge which `synapse check` does not
+# find valid. Install it as .git/hooks/pre-merge-commit, executable,
+# with `synapse` in your PATH (docs/check.md). Where the merge is
+# valid it says nothing.
+#
+# It is a comfort and no part of the guarantee: `git merge
+# --no-verify` passes it, a merge that goes forward without a commit
+# never reaches it, neither does the `git commit` that ends a merge
+# with a conflict, and a clone whose `core.hooksPath` names another
+# directory does not run it. `synapse verify` finds each of these.
+
+command -v synapse > /dev/null || {
+	echo "pre-merge-commit: synapse is not found in the PATH, so the merge is not judged and nothing is committed. Give the merge up with: git merge --abort" >&2
+	exit 1
+}
+
+# The target is the branch that HEAD names.
+target=$(git symbolic-ref -q HEAD) || {
+	echo "pre-merge-commit: HEAD names no branch, so the merge has no target that synapse check could judge" >&2
+	exit 1
+}
+
+# Git names each commit that is merged in a variable GITHEAD_<id>;
+# the file MERGE_HEAD is written after this hook ran.
+set -- $(env | sed -n 's/^GITHEAD_\([0-9a-f]\{40,64\}\)=.*/\1/p')
+if [ $# -ne 1 ]; then
+	echo "pre-merge-commit: the merge names $# commits, and synapse check judges the merge of one" >&2
+	exit 1
+fi
+
+# check judges the merge that synapse computes. The index holds what
+# Git is about to commit: after an option such as -s ours that is
+# another tree, and check is told it.
+tree=$(git write-tree) || {
+	echo "pre-merge-commit: the index holds no tree that could be committed" >&2
+	exit 1
+}
+
+said=$(synapse check --target "$target" --tree "$tree" "$1" 2>&1) && exit 0
+printf '%s\n' "$said" >&2
+echo "pre-merge-commit: synapse check does not find the merge valid, so nothing is committed. Give the merge up with: git merge --abort" >&2
+exit 1

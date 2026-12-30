@@ -1,0 +1,4 @@
+# The one directory the sandbox of the check may write. It has to exist
+# before the sandbox starts, so its placeholder is kept.
+/.cache/*
+!/.cache/.gitkeep

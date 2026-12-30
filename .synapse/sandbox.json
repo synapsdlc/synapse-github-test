@@ -1,0 +1,12 @@
+{
+  "filesystem": {
+    "denyRead": ["~"],
+    "allowRead": ["~/.cache/synapsdlc/bin", ".golangci.yml", ".synapse", "Makefile", "README.md", "ci", "cmd", "contrib", "docs", "go.mod", "internal", "scripts"],
+    "allowWrite": [".cache"],
+    "denyWrite": []
+  },
+  "network": {
+    "allowedDomains": [],
+    "deniedDomains": []
+  }
+}
