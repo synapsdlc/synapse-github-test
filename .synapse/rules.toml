@@ -1,0 +1,8 @@
+synapse = 1
+
+check = ["true"]
+
+default = ["maintainer"]
+
+[roles]
+maintainer = ["maintainer@github.test"]
