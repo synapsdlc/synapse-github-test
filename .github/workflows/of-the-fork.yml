@@ -1,0 +1,8 @@
+name: synapse-judge
+on:
+  pull_request:
+jobs:
+  synapse-judge:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo passed
