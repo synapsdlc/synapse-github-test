@@ -1,0 +1,45 @@
+# The job that judges a pull request (ci/github.yml of synapSDLC),
+# with synapse built from a commit in the place of an installed
+# version. It starts by pull_request_target alone, so this file is
+# the target's, also for a pull request from a fork. It fetches the
+# branch and never checks it out or runs it.
+name: synapse-judge
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+
+env:
+  SYNAPSE_COMMIT: 3fbbf980e889712aacea60f029e5f41e9f7e5ff6
+
+permissions:
+  contents: read
+
+jobs:
+  synapse-judge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          work=$(mktemp -d)
+          git fetch --no-tags origin \
+            "+refs/heads/${BASE}:refs/remotes/origin/${BASE}" \
+            "+refs/heads/judge:refs/remotes/origin/judge" \
+            "+refs/pull/${NUMBER}/head:refs/remotes/pull/head"
+          test "$(git rev-parse refs/remotes/pull/head)" = "${HEAD_SHA}"
+          mkdir "${work}/synapse"
+          git archive "${SYNAPSE_COMMIT}" | tar -x -C "${work}/synapse"
+          (cd "${work}/synapse" && GOFLAGS=-mod=readonly GOPROXY=off go build -o "${work}/bin/synapse" ./cmd/synapse)
+          "${work}/bin/synapse" check --target "refs/remotes/origin/${BASE}" "${HEAD_SHA}"
